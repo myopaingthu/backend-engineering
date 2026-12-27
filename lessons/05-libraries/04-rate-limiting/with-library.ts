@@ -12,9 +12,10 @@ const limiter = new RateLimiterRedis({
   insuranceLimiter: new RateLimiterMemory({ points: 5, duration: 60 }), // if Redis is down
 });
 
-const results = await Promise.all(Array.from({ length: 8 }, () =>
-  limiter.consume("ada@x.dev").then(
+for (let attempt = 1; attempt <= 7; attempt++) {
+  const answer = await limiter.consume("ada@x.dev").then(
     (r) => `ok, ${r.remainingPoints} left`,
-    (r: RateLimiterRes) => `429, retry after ${Math.ceil(r.msBeforeNext / 1000)}s`)));
-console.log(results);
+    (r: RateLimiterRes) => `429, retry after ${Math.ceil(r.msBeforeNext / 1000)}s`);
+  console.log(attempt, answer);
+}
 await redis.quit();

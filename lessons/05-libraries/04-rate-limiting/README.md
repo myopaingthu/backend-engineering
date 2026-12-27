@@ -80,24 +80,22 @@ const limiter = new RateLimiterRedis({
   insuranceLimiter: new RateLimiterMemory({ points: 5, duration: 60 }), // if Redis is down
 });
 
-const results = await Promise.all(Array.from({ length: 8 }, () =>
-  limiter.consume("ada@x.dev").then(
+for (let attempt = 1; attempt <= 7; attempt++) {
+  const answer = await limiter.consume("ada@x.dev").then(
     (r) => `ok, ${r.remainingPoints} left`,
-    (r: RateLimiterRes) => `429, retry after ${Math.ceil(r.msBeforeNext / 1000)}s`)));
-console.log(results);
+    (r: RateLimiterRes) => `429, retry after ${Math.ceil(r.msBeforeNext / 1000)}s`);
+  console.log(attempt, answer);
+}
 await redis.quit();
 ```
 ```text output="node with-library.ts"
-[
-  'ok, 4 left',
-  'ok, 3 left',
-  'ok, 2 left',
-  'ok, 1 left',
-  'ok, 0 left',
-  '429, retry after 300s',
-  '429, retry after 60s',
-  '429, retry after 60s'
-]
+1 ok, 4 left
+2 ok, 3 left
+3 ok, 2 left
+4 ok, 1 left
+5 ok, 0 left
+6 429, retry after 300s
+7 429, retry after 300s
 ```
 
 ## Which library?
