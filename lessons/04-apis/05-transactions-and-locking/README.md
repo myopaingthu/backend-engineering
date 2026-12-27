@@ -43,6 +43,7 @@ async function inTransaction<T>(fn: (c: pg.PoolClient) => Promise<T>, begin = "B
 await test("read then write", () => inTransaction(async (c) => {
   const { rows } = await c.query("SELECT left_over FROM stock_demo WHERE id = 1");
   if (rows[0].left_over < 1) return false;
+  await c.query("SELECT pg_sleep(0.01)"); // the gap: 10 ms of "thinking". Without it, the bug is only rarer
   await c.query("UPDATE stock_demo SET left_over = left_over - 1 WHERE id = 1");
   return true;
 }));

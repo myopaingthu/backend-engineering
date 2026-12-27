@@ -26,7 +26,7 @@ async function withRetry(value: string, work: () => Promise<void>) {
       const permanent = error instanceof NonRetryableError;
       if (!permanent && i < PAUSES.length - 1) continue;
       const reason = (error as Error).message;
-      console.log(`  -> dead letter after ${i + 1} attempt(s): ${reason}`);
+      console.log(`${JSON.parse(value).id}: dead letter after ${i + 1} attempt(s): ${reason}`);
       // If THIS fails, let the error escape. Then the offset is not committed and nothing is lost
       await producer.send({ topic: dlqTopic, messages: [{ value: JSON.stringify({ originalTopic: topic, reason, originalEvent: value }) }] });
       return;
