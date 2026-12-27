@@ -1,4 +1,5 @@
-# Everything the lessons and TicketRush need, on your machine:  docker compose up -d
+# TicketRush and most lessons:             docker compose up -d
+# Part 7 also needs Kafka and RabbitMQ:    docker compose --profile brokers up -d
 services:
   postgres:
     image: postgres:18-alpine
@@ -23,5 +24,13 @@ services:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       retries: 10
+  kafka:
+    image: apache/kafka:4.3.0
+    profiles: [brokers]
+    ports: ["9092:9092"]
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    profiles: [brokers]
+    ports: ["5672:5672", "15672:15672"] # 15672: web interface, guest / guest
 volumes:
   pgdata:

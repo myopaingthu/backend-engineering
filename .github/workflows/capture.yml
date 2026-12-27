@@ -1,0 +1,39 @@
+name: Capture
+on:
+  push:
+    branches: [microservices]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: ticketrush }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U app -d ticketrush" --health-interval 5s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-retries 10
+      kafka:
+        image: apache/kafka:4.3.0
+        ports: ["9092:9092"]
+      rabbitmq:
+        image: rabbitmq:4-alpine
+        ports: ["5672:5672"]
+        options: --health-cmd "rabbitmq-diagnostics -q ping" --health-interval 10s --health-retries 12
+    env:
+      PGPASSWORD: app
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: psql -h localhost -U app -d ticketrush -f scripts/init-databases.sql
+      - run: node scripts/lessons.mjs write 07-micro
+      - if: always()
+        run: for f in lessons/07-microservices/*/README.md; do echo "@@FILE $f"; awk '/^```text output=/{p=1} p{print} /^```$/{p=0}' $f; done
+      - run: for i in 1 2 3; do node scripts/lessons.mjs check 07-micro; done

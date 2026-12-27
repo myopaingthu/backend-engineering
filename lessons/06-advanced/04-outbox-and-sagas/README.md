@@ -132,6 +132,8 @@ A compensation is not a real rollback. A sent email cannot be unsent, only follo
 
 **Two-phase commit** (2PC) would be a real distributed transaction. It is rarely used between services, because all are blocked if one is slow or the coordinator fails.
 
+Part 7 continues here: lesson 7.5 connects an outbox to Kafka and a second service, and lesson 7.7 follows a real saga.
+
 ## In TicketRush
 [`recordEvent` and `relayOutbox`](../../../app/src/lib/outbox.ts) are the full pattern. The booking itself is a small saga: hold, pay, confirm, with "expire" as its compensation.
 

@@ -5,7 +5,7 @@ minutes: 45
 asked: often
 ---
 
-# 7.5 Drills: what does it print, what is wrong?
+# 8.5 Drills: what does it print, what is wrong?
 
 Cover the answers. Say your answer *and the reason* aloud. If you hesitate, go back to the lesson in brackets.
 
