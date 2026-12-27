@@ -31,6 +31,8 @@ console.log("Bangkok:", next("0 9 * * 1", "Asia/Bangkok"));
 console.log("UTC:    ", next("0 9 * * 1", "UTC"));
 ```
 ```text output="node cron.ts"
+Bangkok: 2027-01-04T02:00:00.000Z
+UTC:     2027-01-04T09:00:00.000Z
 ```
 
 Containers normally run in UTC. Without an explicit time zone, your 9:00 report arrives at 16:00 in Bangkok. In countries with daylight saving time, 02:30 does not exist on one day of the year and happens twice on another. So schedule important jobs outside 1 to 3 a.m., or use UTC.
@@ -72,6 +74,8 @@ await queue.removeJobScheduler("nightly-report");
 await queue.close(); connection.disconnect();
 ```
 ```text output="node scheduler.ts"
+schedulers: 1
+two workers, but each beat ran once: 3
 ```
 
 `upsert` means "create or update". You can call it at every start, and a changed time is simply updated.

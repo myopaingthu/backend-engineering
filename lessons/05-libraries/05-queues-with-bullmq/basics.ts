@@ -14,7 +14,7 @@ const worker = new Worker<EmailJob>("lesson-emails", async (job) => {
   return "delivered";
 }, { connection, concurrency: 5 }); // up to 5 jobs at the same time
 
-const events = new QueueEvents("lesson-emails", { connection: connection.duplicate() });
+const events = new QueueEvents("lesson-emails", { connection });
 await events.waitUntilReady();
 
 const ada = await queue.add("welcome", { to: "ada@x.dev" });

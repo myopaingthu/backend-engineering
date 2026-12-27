@@ -13,7 +13,7 @@ const worker = new Worker<{ bookingId: string }>("lesson-tickets", async (job) =
   emails++;
   return "sent";
 }, { connection });
-const events = new QueueEvents("lesson-tickets", { connection: connection.duplicate() });
+const events = new QueueEvents("lesson-tickets", { connection });
 await events.waitUntilReady();
 
 const first = await queue.add("ticket", { bookingId: "b1" });

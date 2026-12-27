@@ -33,7 +33,7 @@ const worker = new Worker<EmailJob>("lesson-emails", async (job) => {
   return "delivered";
 }, { connection, concurrency: 5 }); // up to 5 jobs at the same time
 
-const events = new QueueEvents("lesson-emails", { connection: connection.duplicate() });
+const events = new QueueEvents("lesson-emails", { connection });
 await events.waitUntilReady();
 
 const ada = await queue.add("welcome", { to: "ada@x.dev" });
@@ -49,6 +49,12 @@ await worker.close(); // finishes running jobs first
 await events.close(); await queue.close(); connection.disconnect();
 ```
 ```text output="node basics.ts"
+  worker: sending to ada@x.dev (attempt 1)
+ada: delivered
+  worker: sending to bob@x.dev (attempt 1)
+  worker: sending to bob@x.dev (attempt 2)
+  worker: sending to bob@x.dev (attempt 3)
+bob: delivered
 ```
 
 `waitUntilFinished` is for this demo. An API should not wait: it answers `202 Accepted` at once.
@@ -81,7 +87,7 @@ const worker = new Worker<{ bookingId: string }>("lesson-tickets", async (job) =
   emails++;
   return "sent";
 }, { connection });
-const events = new QueueEvents("lesson-tickets", { connection: connection.duplicate() });
+const events = new QueueEvents("lesson-tickets", { connection });
 await events.waitUntilReady();
 
 const first = await queue.add("ticket", { bookingId: "b1" });
@@ -97,6 +103,8 @@ console.log("waiting jobs:", await queue.getWaitingCount());
 await worker.close(); await events.close(); await queue.close(); connection.disconnect();
 ```
 ```text output="node idempotent.ts"
+sent / already sent | emails: 1
+waiting jobs: 1
 ```
 
 To be honest about this example: if the worker dies between taking the key and sending, the email is never sent. For money, use the database or the partner's idempotency key instead. Lesson 6.1 goes deeper.

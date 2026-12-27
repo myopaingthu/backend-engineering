@@ -24,6 +24,9 @@ logger.warn({ user: { id: "7", token: "abc" }, password: "hunter2" }, "strange l
 logger.error({ err: Object.assign(new Error("card declined"), { stack: "Error: card declined\n    at pay (...)" }) }, "payment failed");
 ```
 ```text output="node structured.ts"
+{"level":"info","bookingId":"42","ms":35,"msg":"booking created"}
+{"level":"warn","user":{"id":"7","token":"[Redacted]"},"password":"[Redacted]","msg":"strange login"}
+{"level":"error","err":{"type":"Error","message":"card declined","stack":"Error: card declined\n    at pay (...)"},"msg":"payment failed"}
 ```
 
 Now you can search for `bookingId = 42` or draw a chart of `ms`. The rule for Pino: **data first, message second**, and the message always the same text. Do not build ids into the message.
@@ -60,6 +63,8 @@ async function reserveSeat() {
 await Promise.all(["r-1", "r-2"].map((requestId) => context.run({ requestId }, reserveSeat)));
 ```
 ```text output="node request-id.ts"
+{"level":"info","requestId":"r-1","msg":"seat reserved"}
+{"level":"info","requestId":"r-2","msg":"seat reserved"}
 ```
 
 Accept an incoming `x-request-id` (check its format), send it on to other services and into jobs, and return it to the client. When a customer sends you the id, you find the complete story.

@@ -24,6 +24,7 @@ const message = JSON.parse(info.message as string);
 console.log(message.subject, "->", message.to[0].address);
 ```
 ```text output="node email.ts"
+Your tickets -> ada@x.dev
 ```
 
 In production:
@@ -60,7 +61,7 @@ app.post("/avatar", (req, res) => {
     const isPng = data.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
     if (!isPng) { res.status(415).json({ error: "only PNG" }); return; }
     const name = `${createHash("sha256").update(data).digest("hex").slice(0, 12)}.png`; // our own name
-    res.status(201).json({ name: name.length, bytes: data.length });
+    res.status(201).json({ name, bytes: data.length });
   });
   req.pipe(parser);
 });
@@ -75,6 +76,9 @@ await send("fake png:  ", Buffer.from("<script>alert(1)</script>"));
 await send("too large: ", Buffer.concat([png, Buffer.alloc(5_000)]));
 ```
 ```text output="node upload.ts"
+png:        201 { name: 'a1f76d954944.png', bytes: 108 }
+fake png:   415 { error: 'only PNG' }
+too large:  413 { error: 'too large' }
 ```
 
 ### Large files directly to storage

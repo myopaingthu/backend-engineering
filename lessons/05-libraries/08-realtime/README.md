@@ -42,6 +42,9 @@ for await (const chunk of res.body!.pipeThrough(new TextDecoderStream())) consol
 server.close();
 ```
 ```text output="node sse.ts"
+data: {"left":3}
+data: {"left":2}
+data: {"left":1}
 ```
 
 ## WebSocket
@@ -73,6 +76,7 @@ console.log("bob received:", String((await bobHears)[0]));
 ada.close(); bob.close(); wss.close();
 ```
 ```text output="node websocket.ts"
+bob received: hello everyone
 ```
 
 ## What the demo leaves out
@@ -105,6 +109,8 @@ await new Promise((r) => setTimeout(r, 50));
 s1.disconnect(); s2.disconnect(); publisher.disconnect();
 ```
 ```text output="node two-servers.ts" volatile
+server 2 -> bob: tickets are live
+server 1 -> ada: tickets are live
 ```
 
 Socket.IO does this with its Redis adapter.

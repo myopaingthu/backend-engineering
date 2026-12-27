@@ -23,7 +23,7 @@ await queue.add("job", { n: "urgent" }, { priority: 1 }); // a smaller number go
 await queue.add("job", { n: "later" }, { delay: 300 });
 
 const order: string[] = [];
-const events = new QueueEvents("lesson-control", { connection: connection.duplicate() });
+const events = new QueueEvents("lesson-control", { connection });
 await events.waitUntilReady();
 const worker = new Worker<{ n: string }>("lesson-control", async (job) => { order.push(job.data.n); }, {
   connection,
@@ -34,6 +34,7 @@ console.log(order);
 await worker.close(); await events.close(); await queue.close(); connection.disconnect();
 ```
 ```text output="node control.ts"
+[ 'urgent', 'normal', 'later' ]
 ```
 
 The limiter is how you respect a partner that allows 100 calls per second, no matter how many workers you run.
@@ -56,7 +57,7 @@ const worker = new Worker("lesson-flow", async (job) => {
   const parts = Object.values(await job.getChildrenValues<number>());
   return parts.reduce((a, b) => a + b, 0);
 }, { connection, concurrency: 3 });
-const events = new QueueEvents("lesson-flow", { connection: connection.duplicate() });
+const events = new QueueEvents("lesson-flow", { connection });
 await events.waitUntilReady();
 
 const flow = new FlowProducer({ connection });
@@ -68,6 +69,7 @@ console.log("total:", await job.waitUntilFinished(events));
 await worker.close(); await events.close(); await flow.close(); await queue.close(); connection.disconnect();
 ```
 ```text output="node flow.ts"
+total: 1800
 ```
 
 If you have long workflows with many steps, waiting for days, and undo steps, look at **Temporal** or similar workflow engines.
