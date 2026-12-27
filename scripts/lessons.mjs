@@ -5,6 +5,7 @@
  *
  *   npm run lessons:write [filter]   save files, run them, fill in the outputs
  *   npm run lessons:check [filter]   fail if a file or an output no longer matches (used in CI)
+ * Add `fails` when the command is meant to exit with an error.
  * Add `volatile` after output="..." when timings make the text differ on every run.
  */
 import { spawnSync } from "node:child_process";
@@ -15,6 +16,7 @@ import { listLessons, root } from "./lesson-files.mjs";
 const [mode = "check", filter = ""] = process.argv.slice(2);
 const fence = /^```(\w+)([^\n]*)\n([\s\S]*?)^```$/gm;
 let failures = 0;
+let crashed = [];
 
 const env = {
   ...process.env,
@@ -29,6 +31,7 @@ const env = {
 function run(command, cwd) {
   const result = spawnSync("sh", ["-c", `${command} 2>&1`], { cwd, env, encoding: "utf8", timeout: 60_000 });
   if (result.error) throw result.error;
+  if (result.status !== 0) crashed.push(command);
   return result.stdout.replaceAll(`file://${cwd}`, ".").replaceAll(cwd, ".").replace(/[ \t]+$/gm, "").trimEnd() + "\n";
 }
 
@@ -56,6 +59,11 @@ for (const lesson of listLessons()) {
   });
   if (mode === "write" && next !== readme) writeFileSync(readmePath, next);
 
+  // An example that crashes is a broken example, unless the block says `fails`.
+  for (const command of crashed) {
+    if (!new RegExp(`output="${command.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^\\n]*\\bfails\\b`).test(readme)) problems.push(`"${command}" exited with an error`);
+  }
+  crashed = [];
   console.log(`${problems.length ? "FAIL" : "ok  "} ${lesson.id.padEnd(5)} ${lesson.title}`);
   for (const p of problems) console.log(`     ${p.replaceAll("\n", "\n     ")}`);
   failures += problems.length;
