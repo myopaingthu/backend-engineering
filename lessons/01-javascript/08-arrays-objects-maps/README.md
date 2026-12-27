@@ -1,9 +1,12 @@
 ---
-title: Arrays, objects, Map and Set
-summary: The daily tools for data, which ones change the original, and how to choose the right container.
+title: "Arrays, objects, Map and Set"
+summary: "The daily tools for data, which ones change the original, and how to choose the right container."
 minutes: 25
 asked: sometimes
 ---
+
+# 1.8 Arrays, objects, Map and Set
+
 Backend work is mostly taking lists of things and turning them into other lists of things. This lesson is your toolbox.
 
 ## Three methods that cover most work

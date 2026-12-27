@@ -1,9 +1,12 @@
 ---
-title: Iterators and generators
-summary: How for...of works inside, and how to process a million rows without loading a million rows.
+title: "Iterators and generators"
+summary: "How for...of works inside, and how to process a million rows without loading a million rows."
 minutes: 20
 asked: sometimes
 ---
+
+# 1.9 Iterators and generators
+
 `for...of`, spread and destructuring work on arrays, strings, Maps and Sets. How do they know what to do with each? They all follow one small agreement, the **iteration protocol**:
 
 - An object is **iterable** if it has a method named `Symbol.iterator`.

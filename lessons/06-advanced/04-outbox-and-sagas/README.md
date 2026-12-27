@@ -1,11 +1,14 @@
 ---
-title: Outbox, events and sagas
-summary: Save data and send a message without losing either, and undo work across services.
+title: "Outbox, events and sagas"
+summary: "Save data and send a message without losing either, and undo work across services."
 minutes: 35
 asked: often
 needs: postgres
 level: advanced
 ---
+
+# 6.4 Outbox, events and sagas
+
 After a booking, you must do two things: save it in PostgreSQL, and tell the others through a queue. Two systems, two writes. What if the process dies in between?
 
 ```js

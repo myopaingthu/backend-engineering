@@ -1,9 +1,12 @@
 ---
-title: Docker, CI and deployment
-summary: A small safe image, a pipeline that stops bad code, and ways to release without fear.
+title: "Docker, CI and deployment"
+summary: "A small safe image, a pipeline that stops bad code, and ways to release without fear."
 minutes: 25
 asked: often
 ---
+
+# 6.8 Docker, CI and deployment
+
 "It works on my machine" is the sentence that made Docker famous. An **image** contains your code *and* everything it needs: Node, libraries, settings. A **container** is a running image. It behaves the same everywhere.
 
 ## A good Dockerfile

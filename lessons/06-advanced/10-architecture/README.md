@@ -1,9 +1,12 @@
 ---
-title: Architecture: SOLID, layers and microservices
-summary: Principles that keep code changeable, explained with Node examples, and when to split a system.
+title: "Architecture: SOLID, layers and microservices"
+summary: "Principles that keep code changeable, explained with Node examples, and when to split a system."
 minutes: 35
 asked: often
 ---
+
+# 6.10 Architecture: SOLID, layers and microservices
+
 Good architecture has one goal: **the next change should be easy.** Everything here is a tool for that, not a rule to obey.
 
 ## SOLID, in plain words

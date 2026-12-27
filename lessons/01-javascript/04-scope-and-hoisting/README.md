@@ -1,9 +1,12 @@
 ---
-title: Scope, hoisting and the TDZ
-summary: Where a variable can be seen, why var is different, and what "temporal dead zone" means.
+title: "Scope, hoisting and the TDZ"
+summary: "Where a variable can be seen, why var is different, and what \"temporal dead zone\" means."
 minutes: 20
 asked: often
 ---
+
+# 1.4 Scope, hoisting and the TDZ
+
 **Scope** answers one question: from this line, which variables can I see? JavaScript decides this from *where you wrote the code*, not from how it is called. That is **lexical scope**.
 
 Picture boxes inside boxes. Code in an inner box can look outwards through the walls. Code outside cannot look in.

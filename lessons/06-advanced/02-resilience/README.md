@@ -1,9 +1,12 @@
 ---
-title: Timeouts, retries and circuit breakers
-summary: How one slow partner brings down your entire system, and four patterns that stop it.
+title: "Timeouts, retries and circuit breakers"
+summary: "How one slow partner brings down your entire system, and four patterns that stop it."
 minutes: 35
 asked: often
 ---
+
+# 6.2 Timeouts, retries and circuit breakers
+
 Your API calls a payment provider that normally answers in 100 ms. Today it takes 30 seconds. Every request now waits 30 seconds. Connections and memory pile up. Soon even pages that have nothing to do with payments stop working. This is a **cascading failure**: one domino pushes the next.
 
 A slow dependency is more dangerous than a dead one. A dead one at least fails quickly.

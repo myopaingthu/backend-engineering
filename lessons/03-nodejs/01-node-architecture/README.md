@@ -1,9 +1,12 @@
 ---
-title: Inside Node.js
-summary: V8, libuv, the thread pool, and why one thread can serve ten thousand connections.
+title: "Inside Node.js"
+summary: "V8, libuv, the thread pool, and why one thread can serve ten thousand connections."
 minutes: 20
 asked: often
 ---
+
+# 3.1 Inside Node.js
+
 Node.js is a program written in C++ that joins two big pieces:
 
 - **V8** runs your JavaScript.

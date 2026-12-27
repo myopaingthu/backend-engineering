@@ -1,9 +1,12 @@
 ---
-title: Email and file uploads
-summary: Two features every product needs, and the traps in both.
+title: "Email and file uploads"
+summary: "Two features every product needs, and the traps in both."
 minutes: 20
 asked: sometimes
 ---
+
+# 5.10 Email and file uploads
+
 ## Email
 
 Sending is easy. Arriving is hard.

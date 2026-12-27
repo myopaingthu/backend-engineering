@@ -1,9 +1,12 @@
 ---
-title: Everyday types
-summary: Objects, unions, optional fields, type versus interface, and why unknown beats any.
+title: "Everyday types"
+summary: "Objects, unions, optional fields, type versus interface, and why unknown beats any."
 minutes: 20
 asked: often
 ---
+
+# 2.2 Everyday types
+
 You need surprisingly few tools for most code. Here they are.
 
 ```ts file=basics.ts

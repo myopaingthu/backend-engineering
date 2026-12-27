@@ -1,9 +1,12 @@
 ---
-title: GraphQL, gRPC and webhooks
-summary: When REST is not the best fit, and how to receive webhooks that you can trust.
+title: "GraphQL, gRPC and webhooks"
+summary: "When REST is not the best fit, and how to receive webhooks that you can trust."
 minutes: 30
 asked: sometimes
 ---
+
+# 6.11 GraphQL, gRPC and webhooks
+
 REST is the default. Three other styles solve particular problems.
 
 | | Best for | Price |

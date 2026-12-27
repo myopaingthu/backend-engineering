@@ -1,10 +1,13 @@
 ---
-title: Scheduled jobs
-summary: Cron expressions, and why your nightly report ran three times.
+title: "Scheduled jobs"
+summary: "Cron expressions, and why your nightly report ran three times."
 minutes: 20
 asked: sometimes
 needs: redis
 ---
+
+# 5.7 Scheduled jobs
+
 Some work starts with the clock and not with a user: nightly reports, cleaning up, reminders.
 
 ## Reading a cron expression

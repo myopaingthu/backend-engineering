@@ -1,9 +1,12 @@
 ---
-title: The JavaScript coding round
-summary: Debounce, throttle, deep clone, event emitter, LRU cache and friends, written the way interviewers want them.
+title: "The JavaScript coding round"
+summary: "Debounce, throttle, deep clone, event emitter, LRU cache and friends, written the way interviewers want them."
 minutes: 45
 asked: often
 ---
+
+# 1.15 The JavaScript coding round
+
 Live coding rounds repeat the same dozen tasks. The point is rarely the final code. Interviewers watch how you work, so use a routine:
 
 1. **Repeat** the task in your words and ask about edge cases.

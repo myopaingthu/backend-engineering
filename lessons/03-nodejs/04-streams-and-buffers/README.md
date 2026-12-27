@@ -1,9 +1,12 @@
 ---
-title: Buffers, streams and backpressure
-summary: Handle a 10 GB file with 50 MB of memory by working on small pieces.
+title: "Buffers, streams and backpressure"
+summary: "Handle a 10 GB file with 50 MB of memory by working on small pieces."
 minutes: 30
 asked: often
 ---
+
+# 3.4 Buffers, streams and backpressure
+
 Two ways to move the water of a lake: carry the lake in one trip, or use a pipe. `readFile` is the first way: it loads the whole file into memory. A **stream** is the pipe: data flows in small **chunks**.
 
 ## Buffers: raw bytes

@@ -1,9 +1,12 @@
 ---
-title: Logging with Pino
-summary: Logs that a machine can search, with a request id on every line and no secrets inside.
+title: "Logging with Pino"
+summary: "Logs that a machine can search, with a request id on every line and no secrets inside."
 minutes: 20
 asked: sometimes
 ---
+
+# 5.9 Logging with Pino
+
 At 3 a.m., something is wrong in production. You cannot attach a debugger. Logs are all you have. Good logs answer: **what happened, to whom, when, and in which request?**
 
 ## Structured logs

@@ -1,9 +1,12 @@
 ---
-title: The event loop
-summary: The order in which JavaScript runs callbacks, and why one bad loop can freeze a server.
+title: "The event loop"
+summary: "The order in which JavaScript runs callbacks, and why one bad loop can freeze a server."
 minutes: 30
 asked: often
 ---
+
+# 1.10 The event loop
+
 JavaScript has one call stack, yet it handles thousands of things at once. The trick is a simple loop that never stops asking: "The stack is empty. What is next?"
 
 There are three places where code waits:

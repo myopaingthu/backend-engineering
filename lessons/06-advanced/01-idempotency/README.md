@@ -1,10 +1,13 @@
 ---
-title: Idempotency: safe to do twice
-summary: Networks fail in the worst moment. Make sure a repeated request does not charge the customer again.
+title: "Idempotency: safe to do twice"
+summary: "Networks fail in the worst moment. Make sure a repeated request does not charge the customer again."
 minutes: 30
 asked: often
 needs: postgres
 ---
+
+# 6.1 Idempotency: safe to do twice
+
 You press "Pay". The train enters a tunnel. Your phone shows an error. Did the payment go through? Nobody knows. There are three possibilities, and the client **cannot tell them apart**:
 
 1. the request never arrived

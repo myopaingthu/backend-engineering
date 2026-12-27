@@ -1,10 +1,13 @@
 ---
-title: Caching without stale surprises
-summary: Cache-aside, expiry, invalidation, and the stampede that brings databases down.
+title: "Caching without stale surprises"
+summary: "Cache-aside, expiry, invalidation, and the stampede that brings databases down."
 minutes: 40
 asked: often
 needs: redis
 ---
+
+# 5.3 Caching without stale surprises
+
 > There are only two hard things in computer science: cache invalidation and naming things. (an old joke by Phil Karlton)
 
 A cache keeps a copy of an answer close by, so you need not work it out again. Everybody can add one. The hard question is: **when is the copy wrong, and who notices?**
@@ -144,6 +147,9 @@ And measure the **hit rate**. Below about 80%, ask whether the cache is worth it
 
 ## In TicketRush
 [`cached()`](../../../app/src/lib/cache.ts) has single flight, jitter and a fallback: if Redis is down, it asks the database, because a broken cache must not break the API.
+
+> [!WARNING]
+> A real bug found while building this project: the fallback existed, but with Redis stopped, every request hung for more than 8 seconds. By default, ioredis puts commands into an *offline queue* and waits for the reconnect. The fix is in [`redis.ts`](../../../app/src/lib/redis.ts): `enableOfflineQueue: false` and a `commandTimeout`. A fallback you have never tested is a guess, so there is now a [test without Redis](../../../app/test/redis-down.test.ts).
 
 ## Interview questions
 

@@ -1,11 +1,14 @@
 ---
-title: Distributed locks
-summary: Only one server at a time, why locks with expiry can fail, and when you do not need one.
+title: "Distributed locks"
+summary: "Only one server at a time, why locks with expiry can fail, and when you do not need one."
 minutes: 25
 asked: sometimes
 needs: redis,postgres
 level: advanced
 ---
+
+# 6.3 Distributed locks
+
 In one process, a variable can say "somebody is working on this". With five servers, you need a place that all can see: a **distributed lock**.
 
 First ask: **do I need it?** Often, something simpler is safer.

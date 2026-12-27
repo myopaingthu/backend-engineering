@@ -13,7 +13,7 @@ const explain = async (label: string) => {
     SELECT * FROM bookings WHERE user_id = 42 ORDER BY created_at DESC LIMIT 10`);
   console.log(`\n${label}`);
   for (const line of rows.map((r) => r["QUERY PLAN"] as string)) {
-    if (/Scan|Sort {2}|Limit|Removed/.test(line)) console.log("  " + line.replace(/\(actual.*rows=(\S+).*\)/, "[$1 rows]"));
+    if (/Scan|Sort {2}|Limit|Removed/.test(line)) console.log("  " + line.replace(/\(actual.*rows=(\d+).*\)/, "[$1 rows]"));
   }
 };
 await db.query("SET max_parallel_workers_per_gather = 0");

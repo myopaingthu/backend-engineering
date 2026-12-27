@@ -1,9 +1,12 @@
 ---
-title: API security essentials
-summary: The OWASP Top 10 for Node developers: injection, XSS, CSRF, CORS, SSRF and safe defaults.
+title: "API security essentials"
+summary: "The OWASP Top 10 for Node developers: injection, XSS, CSRF, CORS, SSRF and safe defaults."
 minutes: 35
 asked: often
 ---
+
+# 4.9 API security essentials
+
 You do not need to be a hacker. A small set of habits stops most attacks. The **OWASP Top 10** lists the most common risks for web applications. The 2025 edition:
 
 | | Risk | Your habit |

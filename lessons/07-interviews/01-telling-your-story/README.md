@@ -1,9 +1,12 @@
 ---
-title: The interview process and your story
-summary: What each round tests, how to talk about your projects, and what to say when you do not know.
+title: "The interview process and your story"
+summary: "What each round tests, how to talk about your projects, and what to say when you do not know."
 minutes: 30
 asked: often
 ---
+
+# 7.1 The interview process and your story
+
 Knowledge is half of an interview. The other half is showing it. This lesson is about the second half.
 
 ## The usual rounds

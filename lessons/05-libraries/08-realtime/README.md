@@ -1,10 +1,13 @@
 ---
-title: Real time: polling, SSE and WebSocket
-summary: Push data to users, keep dead connections out, and scale to more than one server.
+title: "Real time: polling, SSE and WebSocket"
+summary: "Push data to users, keep dead connections out, and scale to more than one server."
 minutes: 30
 asked: often
 needs: redis
 ---
+
+# 5.8 Real time: polling, SSE and WebSocket
+
 With normal HTTP, the client asks and the server answers. The server cannot start a conversation. For live ticket counts or chat, we need another way.
 
 | Technique | How | Use for |

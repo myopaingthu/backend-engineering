@@ -1,9 +1,12 @@
 ---
-title: HTTP from scratch
-summary: Build a small server without a framework, and see what frameworks do for you.
+title: "HTTP from scratch"
+summary: "Build a small server without a framework, and see what frameworks do for you."
 minutes: 25
 asked: sometimes
 ---
+
+# 3.7 HTTP from scratch
+
 HTTP is a conversation in text. The client sends a request: a **method**, a **path**, **headers** and maybe a **body**. The server answers with a **status code**, headers and maybe a body.
 
 ```text

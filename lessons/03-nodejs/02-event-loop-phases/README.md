@@ -1,9 +1,12 @@
 ---
-title: Event loop phases and nextTick
-summary: Timers, poll, check: the exact order inside Node, and the difference between setImmediate and nextTick.
+title: "Event loop phases and nextTick"
+summary: "Timers, poll, check: the exact order inside Node, and the difference between setImmediate and nextTick."
 minutes: 20
 asked: often
 ---
+
+# 3.2 Event loop phases and nextTick
+
 Lesson 1.10 gave the general rule: stack, then microtasks, then one task. Node splits the "tasks" into **phases** and walks through them in a circle.
 
 ```text

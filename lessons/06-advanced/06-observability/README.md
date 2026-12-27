@@ -1,9 +1,12 @@
 ---
-title: Observability: metrics and traces
-summary: Know that something is wrong before your users tell you, and find where in minutes.
+title: "Observability: metrics and traces"
+summary: "Know that something is wrong before your users tell you, and find where in minutes."
 minutes: 30
 asked: often
 ---
+
+# 6.6 Observability: metrics and traces
+
 You drive a car with a dashboard: speed, fuel, temperature. A backend without metrics is a car with black windows. **Observability** has three pillars:
 
 | | Question | Tool |

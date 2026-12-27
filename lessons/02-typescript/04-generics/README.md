@@ -1,9 +1,12 @@
 ---
-title: Generics
-summary: Types with a blank to fill in, so one function can serve many types without losing information.
+title: "Generics"
+summary: "Types with a blank to fill in, so one function can serve many types without losing information."
 minutes: 20
 asked: often
 ---
+
+# 2.4 Generics
+
 You want a function that returns the first item of any array. What is its return type? With `any`, the information is lost. With `string`, it works only for strings.
 
 A **generic** has a placeholder for a type, usually called `T`. It is filled in when the function is used. A normal function takes values as arguments. A generic one also takes a type as argument, and TypeScript usually finds it by itself.

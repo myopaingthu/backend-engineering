@@ -1,9 +1,12 @@
 ---
-title: Modules, ESM and CommonJS
-summary: The two module systems, how they differ, and how to live with both.
+title: "Modules, ESM and CommonJS"
+summary: "The two module systems, how they differ, and how to live with both."
 minutes: 15
 asked: sometimes
 ---
+
+# 1.13 Modules, ESM and CommonJS
+
 A **module** is a file with its own scope. It shares only what it exports. JavaScript got an official system in 2015, but Node existed since 2009 and had already built its own. So today there are two.
 
 | | CommonJS (CJS) | ES modules (ESM) |

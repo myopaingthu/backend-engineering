@@ -1,9 +1,12 @@
 ---
-title: Values, types and equality
-summary: The eight types, why typeof null is "object", and how == and === really decide.
+title: "Values, types and equality"
+summary: "The eight types, why typeof null is \"object\", and how == and === really decide."
 minutes: 20
 asked: often
 ---
+
+# 1.2 Values, types and equality
+
 Every piece of data in JavaScript is a **value**, and every value has a **type**. There are only eight.
 
 | Type | Example | Notes |

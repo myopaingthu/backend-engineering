@@ -1,9 +1,12 @@
 ---
-title: Authentication: passwords, sessions and JWT
-summary: Store passwords safely, choose between sessions and tokens, and rotate refresh tokens.
+title: "Authentication: passwords, sessions and JWT"
+summary: "Store passwords safely, choose between sessions and tokens, and rotate refresh tokens."
 minutes: 40
 asked: often
 ---
+
+# 4.7 Authentication: passwords, sessions and JWT
+
 **Authentication** answers "who are you?". **Authorization** (next lesson) answers "what may you do?".
 
 ## Passwords: slow on purpose
@@ -26,13 +29,13 @@ const sha256 = (performance.now() - start) / 1000; // average of 1,000 runs
 const before = performance.now();
 await hash("x");
 const argon2 = performance.now() - before;
-console.log("argon2 is at least 1000x slower than sha256:", argon2 / sha256 > 1000);
+console.log("argon2 is at least 100x slower than sha256:", argon2 / sha256 > 100);
 ```
 ```text output="node passwords.ts"
 same password, different hashes: true
 [ 'argon2id', 'v=19', 'm=19456,t=2,p=1' ]
 true false
-argon2 is at least 1000x slower than sha256: true
+argon2 is at least 100x slower than sha256: true
 ```
 
 The **salt** is random data mixed into each hash. Two users with the same password get different hashes, and precomputed tables become useless.

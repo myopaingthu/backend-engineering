@@ -1,9 +1,12 @@
 ---
-title: EventEmitter and AsyncLocalStorage
-summary: Announce that something happened, and carry a request id through every function without passing it.
+title: "EventEmitter and AsyncLocalStorage"
+summary: "Announce that something happened, and carry a request id through every function without passing it."
 minutes: 20
 asked: sometimes
 ---
+
+# 3.5 EventEmitter and AsyncLocalStorage
+
 ## EventEmitter: a radio station
 
 One part of your program announces "booking confirmed". It does not know who listens. The email code, the statistics code and the logger can each tune in. Many Node classes work this way: servers, sockets, streams, `process`.

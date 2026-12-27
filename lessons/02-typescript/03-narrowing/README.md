@@ -1,9 +1,12 @@
 ---
-title: Narrowing and discriminated unions
-summary: How the checker follows your if statements, and how to make it prove that no case is forgotten.
+title: "Narrowing and discriminated unions"
+summary: "How the checker follows your if statements, and how to make it prove that no case is forgotten."
 minutes: 20
 asked: often
 ---
+
+# 2.3 Narrowing and discriminated unions
+
 Suppose a value is `string | number`. You cannot call `.toUpperCase()` on it, because it may be a number. But after `if (typeof x === "string")`, you can. The checker follows your code and makes the type smaller. This is **narrowing**.
 
 ```ts file=narrowing.ts

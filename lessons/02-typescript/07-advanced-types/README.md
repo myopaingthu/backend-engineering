@@ -1,10 +1,13 @@
 ---
-title: Conditional types, infer and brands
-summary: Type-level if statements, pulling types apart, and making a UserId different from an OrderId.
+title: "Conditional types, infer and brands"
+summary: "Type-level if statements, pulling types apart, and making a UserId different from an OrderId."
 minutes: 25
 asked: sometimes
 level: advanced
 ---
+
+# 2.7 Conditional types, infer and brands
+
 You will *read* these types in libraries more often than you write them. Interviews for senior roles like them. We go step by step.
 
 ## An if for types

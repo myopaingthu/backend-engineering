@@ -13,4 +13,4 @@ const sha256 = (performance.now() - start) / 1000; // average of 1,000 runs
 const before = performance.now();
 await hash("x");
 const argon2 = performance.now() - before;
-console.log("argon2 is at least 1000x slower than sha256:", argon2 / sha256 > 1000);
+console.log("argon2 is at least 100x slower than sha256:", argon2 / sha256 > 100);

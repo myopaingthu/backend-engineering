@@ -1,9 +1,12 @@
 ---
-title: System design: the method, with a URL shortener
-summary: A repeatable plan for 45 minutes, used on the most common question of all.
+title: "System design: the method, with a URL shortener"
+summary: "A repeatable plan for 45 minutes, used on the most common question of all."
 minutes: 40
 asked: often
 ---
+
+# 7.2 System design: the method, with a URL shortener
+
 "Design Twitter." There is no correct solution. They want to see how you turn a vague wish into a plan, and whether you know the price of your decisions. A fixed plan protects you from panic.
 
 ## The plan

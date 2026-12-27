@@ -1,9 +1,12 @@
 ---
-title: What TypeScript is and how it runs
-summary: Types are notes for the checker. They disappear before your code runs, and that explains most confusion.
+title: "What TypeScript is and how it runs"
+summary: "Types are notes for the checker. They disappear before your code runs, and that explains most confusion."
 minutes: 15
 asked: often
 ---
+
+# 2.1 What TypeScript is and how it runs
+
 TypeScript is JavaScript plus **types**: notes that say what kind of value goes where. A program called the checker reads the notes and tells you about mistakes *before* the code runs. Then the notes are removed, and plain JavaScript runs.
 
 Think of a building plan. The architect marks which walls carry weight, and an inspector checks the plan. The finished house has no writing on its walls.

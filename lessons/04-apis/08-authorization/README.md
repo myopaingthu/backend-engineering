@@ -1,9 +1,12 @@
 ---
-title: Authorization: roles, rules and ownership
-summary: The most common security hole on the web is a missing ownership check. Learn to close it.
+title: "Authorization: roles, rules and ownership"
+summary: "The most common security hole on the web is a missing ownership check. Learn to close it."
 minutes: 20
 asked: often
 ---
+
+# 4.8 Authorization: roles, rules and ownership
+
 You know who the user is. Now: may they do *this* to *that*? **Broken access control** is number one on the OWASP Top 10, because it is so easy to forget one check.
 
 ## The bug everyone has made

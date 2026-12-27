@@ -1,9 +1,12 @@
 ---
-title: Middleware and project structure
-summary: How a request walks through your app, one error handler for everything, and where each kind of code belongs.
+title: "Middleware and project structure"
+summary: "How a request walks through your app, one error handler for everything, and where each kind of code belongs."
 minutes: 25
 asked: often
 ---
+
+# 4.2 Middleware and project structure
+
 Think of an airport. You pass the ticket check, then security, then the gate. Each station can let you pass, add a stamp, or send you back. **Middleware** functions are these stations. Each gets the request, the response and `next`.
 
 ```ts file=middleware.ts

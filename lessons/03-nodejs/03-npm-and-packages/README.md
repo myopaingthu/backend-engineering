@@ -1,9 +1,12 @@
 ---
-title: npm, versions and safe dependencies
-summary: package.json, what ^1.2.3 allows, why the lockfile matters, and how to choose a library.
+title: "npm, versions and safe dependencies"
+summary: "package.json, what ^1.2.3 allows, why the lockfile matters, and how to choose a library."
 minutes: 15
 asked: sometimes
 ---
+
+# 3.3 npm, versions and safe dependencies
+
 `package.json` describes your project. `package-lock.json` records the exact version of every package that was installed, including the packages of your packages. The first says what you *accept*, the second what you *have*.
 
 ## Semantic versioning

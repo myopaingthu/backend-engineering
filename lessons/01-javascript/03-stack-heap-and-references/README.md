@@ -1,9 +1,12 @@
 ---
-title: Call stack, heap and references
-summary: Where your data lives, why changing one variable can change another, and how to copy safely.
+title: "Call stack, heap and references"
+summary: "Where your data lives, why changing one variable can change another, and how to copy safely."
 minutes: 20
 asked: often
 ---
+
+# 1.3 Call stack, heap and references
+
 A program needs to remember two things: **where it is** (which function is running) and **what it has** (your data). JavaScript uses the **call stack** for the first and the **heap** for the second.
 
 ## The call stack

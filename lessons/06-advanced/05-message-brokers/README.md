@@ -1,11 +1,14 @@
 ---
-title: RabbitMQ, Kafka, SQS or Redis Streams
-summary: Queue or log? The one difference that decides which broker you need.
+title: "RabbitMQ, Kafka, SQS or Redis Streams"
+summary: "Queue or log? The one difference that decides which broker you need."
 minutes: 25
 asked: often
 needs: redis
 level: advanced
 ---
+
+# 6.5 RabbitMQ, Kafka, SQS or Redis Streams
+
 BullMQ is made for jobs inside one application. When different applications, in different languages, exchange messages, you use a **message broker**. There are two families.
 
 ## Queue: a to-do list

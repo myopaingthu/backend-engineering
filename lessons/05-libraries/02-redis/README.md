@@ -1,10 +1,13 @@
 ---
-title: Redis essentials
-summary: The data structures, atomic operations, pub/sub, and what happens when memory is full.
+title: "Redis essentials"
+summary: "The data structures, atomic operations, pub/sub, and what happens when memory is full."
 minutes: 30
 asked: often
 needs: redis
 ---
+
+# 5.2 Redis essentials
+
 Redis is a server that keeps data **in memory**. That makes it very fast: well under a millisecond per command. Imagine PostgreSQL as the archive in the basement, safe and complete, and Redis as the whiteboard on the wall, small and quick.
 
 It runs commands **one at a time**. So a single command is always *atomic*: nobody can interfere in the middle.

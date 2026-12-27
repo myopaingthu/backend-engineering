@@ -1,9 +1,12 @@
 ---
-title: Closures
-summary: A function remembers the variables around it, even after the outer function has finished.
+title: "Closures"
+summary: "A function remembers the variables around it, even after the outer function has finished."
 minutes: 25
 asked: often
 ---
+
+# 1.5 Closures
+
 A **closure** is a function together with the variables it can see from where it was written. Every function in JavaScript has this ability. You notice it when an inner function outlives the outer one.
 
 Imagine a person leaving a house with a backpack. The house is gone, but the things in the backpack are still there. The function is the person, and its closure is the backpack.

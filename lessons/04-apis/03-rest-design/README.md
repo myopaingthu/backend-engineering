@@ -1,10 +1,13 @@
 ---
-title: REST API design and pagination
-summary: URLs, methods and status codes that other developers can guess, and paging that stays fast on page 10,000.
+title: "REST API design and pagination"
+summary: "URLs, methods and status codes that other developers can guess, and paging that stays fast on page 10,000."
 minutes: 25
 asked: often
 needs: postgres
 ---
+
+# 4.3 REST API design and pagination
+
 A good API is boring: a developer guesses the next endpoint correctly. REST gives simple rules. URLs name **things** (nouns), and the HTTP method says what to do with them.
 
 | Task | Request | Success |

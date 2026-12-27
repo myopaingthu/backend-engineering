@@ -10,6 +10,7 @@
   "scripts": {
     "lesson": "node scripts/lesson.mjs",
     "lessons:write": "node scripts/lessons.mjs write",
+    "readme:index": "node scripts/readme-index.mjs",
     "lessons:check": "node scripts/lessons.mjs check",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

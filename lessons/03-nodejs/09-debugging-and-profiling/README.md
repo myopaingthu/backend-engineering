@@ -1,9 +1,12 @@
 ---
-title: Debugging and profiling
-summary: A method for finding slow code, memory problems and strange behaviour, instead of guessing.
+title: "Debugging and profiling"
+summary: "A method for finding slow code, memory problems and strange behaviour, instead of guessing."
 minutes: 20
 asked: sometimes
 ---
+
+# 3.9 Debugging and profiling
+
 People who debug well do not guess better. They follow a method: **observe, make one guess, test it, repeat.** Measuring comes before changing.
 
 ## Use a real debugger

@@ -1,10 +1,13 @@
 ---
-title: Scaling: from one server to many
-summary: Load balancers, replicas, sharding and the CAP theorem, in the order you will need them.
+title: "Scaling: from one server to many"
+summary: "Load balancers, replicas, sharding and the CAP theorem, in the order you will need them."
 minutes: 35
 asked: often
 level: advanced
 ---
+
+# 6.9 Scaling: from one server to many
+
 **Vertical scaling**: a bigger machine. Simple, and surprisingly far-reaching, but it has an end. **Horizontal scaling**: more machines. No fixed end, but your application must be ready for it.
 
 ## Step 0: is it slow or is it small?

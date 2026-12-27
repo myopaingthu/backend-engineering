@@ -1,9 +1,12 @@
 ---
-title: Prototypes and classes
-summary: How objects share methods, what class really creates, and when to prefer composition.
+title: "Prototypes and classes"
+summary: "How objects share methods, what class really creates, and when to prefer composition."
 minutes: 25
 asked: often
 ---
+
+# 1.7 Prototypes and classes
+
 If you create 10,000 users, you do not want 10,000 copies of the same `greet` function. JavaScript solves this with **prototypes**: every object has a hidden link to another object. When a property is missing, the engine follows the link and looks there, then the next, until the chain ends at `null`.
 
 ```js file=chain.js

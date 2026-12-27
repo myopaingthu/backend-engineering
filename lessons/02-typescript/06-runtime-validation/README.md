@@ -1,9 +1,12 @@
 ---
-title: Validating real data with Zod
-summary: Types cannot check what users send. A schema can, and it gives you the type for free.
+title: "Validating real data with Zod"
+summary: "Types cannot check what users send. A schema can, and it gives you the type for free."
 minutes: 20
 asked: often
 ---
+
+# 2.6 Validating real data with Zod
+
 TypeScript believes you. If you write `req.body as Booking`, it nods, even when the body is `{"quantity": "DROP TABLE"}`. Everything that enters your program from outside must be checked by code that actually runs:
 
 request bodies, query strings and headers · environment variables · other companies' APIs · messages from a queue · files

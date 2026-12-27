@@ -1,9 +1,12 @@
 ---
-title: Error handling
-summary: Expected failures versus bugs, where to catch, and how to keep the original cause.
+title: "Error handling"
+summary: "Expected failures versus bugs, where to catch, and how to keep the original cause."
 minutes: 20
 asked: sometimes
 ---
+
+# 1.12 Error handling
+
 Not all errors are equal. Before writing a `catch`, decide which kind you are looking at.
 
 | | Operational error | Programmer error |

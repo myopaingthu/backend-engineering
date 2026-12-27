@@ -1,10 +1,13 @@
 ---
-title: Transactions, isolation and race conditions
-summary: How two buyers can both get the last ticket, and four ways to stop it.
+title: "Transactions, isolation and race conditions"
+summary: "How two buyers can both get the last ticket, and four ways to stop it."
 minutes: 35
 asked: often
 needs: postgres
 ---
+
+# 4.5 Transactions, isolation and race conditions
+
 A **transaction** groups several changes into one: all happen, or none. The classic example is a bank transfer. Taking money from A and giving it to B must never happen halfway.
 
 The promise has a name, **ACID**:

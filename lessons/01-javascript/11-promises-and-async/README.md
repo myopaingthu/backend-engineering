@@ -1,9 +1,12 @@
 ---
-title: Promises and async/await
-summary: Doing things later, doing them together, and not losing errors on the way.
+title: "Promises and async/await"
+summary: "Doing things later, doing them together, and not losing errors on the way."
 minutes: 30
 asked: often
 ---
+
+# 1.11 Promises and async/await
+
 A **promise** is a receipt for a value that will arrive later. You order coffee and get a number. The number is not coffee, but you can plan with it: "when it is ready, I will add sugar; if it fails, I will take tea".
 
 A promise is in one of three states: **pending**, **fulfilled** (has a value) or **rejected** (has an error). Once it leaves pending, it never changes again.

@@ -1,9 +1,12 @@
 ---
-title: CPU-heavy work: workers, cluster, queues
-summary: Three ways to get past one thread, and how to choose.
+title: "CPU-heavy work: workers, cluster, queues"
+summary: "Three ways to get past one thread, and how to choose."
 minutes: 25
 asked: often
 ---
+
+# 3.8 CPU-heavy work: workers, cluster, queues
+
 Your API needs to create PDF tickets, and each takes 300 ms of pure calculation. On the main thread, everyone else waits 300 ms. What now?
 
 | Tool | What it is | Use for |

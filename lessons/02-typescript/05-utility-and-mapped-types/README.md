@@ -1,9 +1,12 @@
 ---
-title: Utility types, keyof and satisfies
-summary: Build new types from old ones, so that one change updates everything.
+title: "Utility types, keyof and satisfies"
+summary: "Build new types from old ones, so that one change updates everything."
 minutes: 20
 asked: often
 ---
+
+# 2.5 Utility types, keyof and satisfies
+
 You have a `User` type. The create form has no `id`. The update form has every field optional. The public version has no password. Do not write four types by hand: they will drift apart. **Derive** them.
 
 ```ts file=derive.ts

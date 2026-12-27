@@ -1,9 +1,12 @@
 ---
-title: this, call, apply and bind
-summary: The value of this depends on how a function is called. Four rules cover every case.
+title: "this, call, apply and bind"
+summary: "The value of this depends on how a function is called. Four rules cover every case."
 minutes: 20
 asked: often
 ---
+
+# 1.6 this, call, apply and bind
+
 Most variables follow lexical scope: you find them by reading the code. `this` is the exception. In a normal function, `this` is decided **at the moment of the call**. Ask "what is to the left of the dot?".
 
 ## The four rules, strongest first

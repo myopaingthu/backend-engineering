@@ -1,9 +1,12 @@
 ---
-title: Health checks and graceful shutdown
-summary: Deploy at noon without a single failed request.
+title: "Health checks and graceful shutdown"
+summary: "Deploy at noon without a single failed request."
 minutes: 20
 asked: sometimes
 ---
+
+# 6.7 Health checks and graceful shutdown
+
 You deploy ten times a week. Each time, old processes are stopped and new ones started. If you simply kill a process, the requests in progress die with it: users see errors, payments hang in the middle.
 
 A good shop does not switch off the lights at closing time. It locks the entrance, serves the customers inside, and then closes.

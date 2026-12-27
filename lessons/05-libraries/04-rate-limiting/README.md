@@ -1,10 +1,13 @@
 ---
-title: Rate limiting
-summary: Four algorithms, one Redis script, and the details that decide whether attackers get around it.
+title: "Rate limiting"
+summary: "Four algorithms, one Redis script, and the details that decide whether attackers get around it."
 minutes: 35
 asked: often
 needs: redis
 ---
+
+# 5.4 Rate limiting
+
 A rate limit says: at most N requests per period per client. It protects against password guessing, runaway scripts, scraping, and one customer using everything. A request over the limit gets **429 Too Many Requests** and a `Retry-After` header.
 
 ## Four algorithms

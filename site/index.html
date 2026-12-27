@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Backend engineering handbook</title>
+<meta name="claude:search" content="A multi-page study site for JavaScript, TypeScript, Node.js and production backend engineering. 68 lessons with runnable code, interview questions with hidden answers, exercises, flashcards, a one-liner sheet, search and progress tracking. Looks like a stack of coloured concert tickets; the running example is a ticket-booking backend.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <button type="button" id="menu" aria-expanded="false" aria-controls="side">Lessons</button>
+  <a class="brand" href="#home">Backend engineering</a>
+  <nav aria-label="Main">
+    <a href="#practice">Practice</a>
+    <a href="#one-liners">One-liners</a>
+    <a href="#project">Project</a>
+    <a href="#search">Search</a>
+  </nav>
+</header>
+<div class="shell">
+  <aside id="side" aria-label="All lessons"></aside>
+  <main id="page" tabindex="-1"><p class="wait">Loading the lessons…</p></main>
+</div>
+<div id="shade" hidden></div>
+<script src="widgets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

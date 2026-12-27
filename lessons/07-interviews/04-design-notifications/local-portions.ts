@@ -6,6 +6,7 @@ function createServerLimiter(portion: number) {
   let local = 0, empty = false;
   let refill: Promise<void> | null = null; // single flight again
   return async (): Promise<boolean> => {
+    if (empty) return false; // remember "nothing left" until the next window
     while (local === 0) {
       refill ??= takeFromStore(portion).then((got) => { local = got; empty = got === 0; }).finally(() => { refill = null; });
       await refill;

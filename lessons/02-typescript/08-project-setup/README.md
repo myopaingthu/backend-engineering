@@ -1,9 +1,12 @@
 ---
-title: tsconfig and a professional setup
-summary: The options that matter, and the checks that run before every merge.
+title: "tsconfig and a professional setup"
+summary: "The options that matter, and the checks that run before every merge."
 minutes: 15
 asked: sometimes
 ---
+
+# 2.8 tsconfig and a professional setup
+
 A `tsconfig.json` has over a hundred options. You need to understand about ten. This is the file used by this repository:
 
 ```jsonc

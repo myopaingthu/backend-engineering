@@ -1,10 +1,13 @@
 ---
-title: Background jobs with BullMQ
-summary: Answer the user now, do the slow work later, and survive crashes on the way.
+title: "Background jobs with BullMQ"
+summary: "Answer the user now, do the slow work later, and survive crashes on the way."
 minutes: 40
 asked: often
 needs: redis
 ---
+
+# 5.5 Background jobs with BullMQ
+
 In a restaurant, the waiter writes your order on a note and hangs it in the kitchen. You are not asked to stand at the stove. If one cook goes home, another takes the next note. A **job queue** is that rail of notes.
 
 ```text

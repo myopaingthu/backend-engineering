@@ -1,9 +1,12 @@
 ---
-title: System design: notifications and a rate limiter
-summary: Two short designs that come up again and again, in the form of compact answers.
+title: "System design: notifications and a rate limiter"
+summary: "Two short designs that come up again and again, in the form of compact answers."
 minutes: 30
 asked: often
 ---
+
+# 7.4 System design: notifications and a rate limiter
+
 ## Design 1: a notification service
 
 "Users should get email, push and SMS." It looks harmless. The difficulties are quantity, priorities, and never annoying people.
@@ -65,6 +68,7 @@ function createServerLimiter(portion: number) {
   let local = 0, empty = false;
   let refill: Promise<void> | null = null; // single flight again
   return async (): Promise<boolean> => {
+    if (empty) return false; // remember "nothing left" until the next window
     while (local === 0) {
       refill ??= takeFromStore(portion).then((got) => { local = got; empty = got === 0; }).finally(() => { refill = null; });
       await refill;
@@ -83,8 +87,8 @@ for (const portion of [1, 10]) {
 }
 ```
 ```text output="node local-portions.ts"
-portion 1: 100 of 200 allowed, 200 trips to the store
-portion 10: 100 of 200 allowed, 110 trips to the store
+portion 1: 100 of 200 allowed, 104 trips to the store
+portion 10: 100 of 200 allowed, 14 trips to the store
 ```
 
 ## Interview questions

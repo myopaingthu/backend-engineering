@@ -1,9 +1,12 @@
 ---
-title: Garbage collection and memory leaks
-summary: How memory is freed, the four usual leaks in servers, and how to see one happen.
+title: "Garbage collection and memory leaks"
+summary: "How memory is freed, the four usual leaks in servers, and how to see one happen."
 minutes: 20
 asked: sometimes
 ---
+
+# 1.14 Garbage collection and memory leaks
+
 You never free memory by hand in JavaScript. The **garbage collector** (GC) does it. Its question is not "will this be used again?" but the simpler "**can anything still reach this?**"
 
 It starts from the roots: global variables, module variables and the current call stack. It follows every reference. Whatever it cannot reach is garbage. So a memory leak in JavaScript means: *something you no longer need is still reachable*.

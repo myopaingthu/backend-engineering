@@ -1,3 +1,5 @@
+import { randomUUID } from "node:crypto";
+import { once } from "node:events";
 import supertest from "supertest";
 import { afterAll, beforeEach } from "vitest";
 import { createApp } from "../src/app.ts";
@@ -13,6 +15,7 @@ export const api = supertest(createApp());
 export function useCleanState(): void {
   beforeEach(async () => {
     await pool.query("TRUNCATE users, refresh_tokens, events, bookings, idempotency_keys, outbox CASCADE");
+    if (redis.status !== "ready") await once(redis, "ready");
     await redis.flushdb();
   });
   afterAll(async () => {
@@ -23,11 +26,10 @@ export function useCleanState(): void {
   });
 }
 
-let n = 0;
 /** Insert a user directly: hashing passwords in every test would make the suite slow. */
 export async function createUser(role: Role = "customer") {
   const { rows } = await pool.query<{ id: string }>(
-    "INSERT INTO users (email, password_hash, role) VALUES ($1, 'x', $2) RETURNING id", [`user${++n}@test.dev`, role]);
+    "INSERT INTO users (email, password_hash, role) VALUES ($1, 'x', $2) RETURNING id", [`${randomUUID()}@test.dev`, role]);
   const id = rows[0]!.id;
   return { id, auth: `Bearer ${await signAccessToken({ id, role })}` };
 }

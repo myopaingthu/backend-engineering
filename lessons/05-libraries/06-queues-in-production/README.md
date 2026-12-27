@@ -1,11 +1,14 @@
 ---
-title: Queues in production
-summary: Priorities, rate limits, flows, dead letters, monitoring, and how BullMQ compares with the alternatives.
+title: "Queues in production"
+summary: "Priorities, rate limits, flows, dead letters, monitoring, and how BullMQ compares with the alternatives."
 minutes: 30
 asked: sometimes
 needs: redis
 level: advanced
 ---
+
+# 5.6 Queues in production
+
 The basics send an email. Real systems need more control.
 
 ## Delay, priority, rate limit

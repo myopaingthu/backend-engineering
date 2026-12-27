@@ -1,9 +1,12 @@
 ---
-title: How JavaScript runs
-summary: The language, the engine and the runtime are three different things, and knowing which is which explains most surprises.
+title: "How JavaScript runs"
+summary: "The language, the engine and the runtime are three different things, and knowing which is which explains most surprises."
 minutes: 15
 asked: often
 ---
+
+# 1.1 How JavaScript runs
+
 When you type `node hello.js`, several layers work together. People call all of them "JavaScript", and that makes bugs hard to discuss. Let's separate them once.
 
 | Layer | What it is | Examples |

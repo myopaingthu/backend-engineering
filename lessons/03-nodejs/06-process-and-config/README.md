@@ -1,9 +1,12 @@
 ---
-title: Processes, signals and configuration
-summary: Environment variables, exit codes, Ctrl+C, and running other programs safely.
+title: "Processes, signals and configuration"
+summary: "Environment variables, exit codes, Ctrl+C, and running other programs safely."
 minutes: 20
 asked: sometimes
 ---
+
+# 3.6 Processes, signals and configuration
+
 A running program is a **process**. The `process` object is your connection to the operating system.
 
 ```js file=info.js
