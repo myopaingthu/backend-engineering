@@ -22,6 +22,13 @@ console.log("after emit"); // emit waited: listeners run synchronously, in order
 bookings.emit("confirmed", { user: "Bob" });
 ```
 ```text output="node emitter.js"
+before emit
+email to Ada
+statistics +1
+first sale ever!
+after emit
+email to Bob
+statistics +1
 ```
 
 Three things surprise people:
@@ -46,6 +53,8 @@ const [greeting] = await once(socket, "open", { signal: AbortSignal.timeout(1000
 console.log(greeting);
 ```
 ```text output="node error-event.js"
+thrown: nobody listens
+hello
 ```
 
 > [!WARNING]
@@ -80,6 +89,11 @@ await Promise.all([handle("req-1"), handle("req-2")]); // they overlap, but do n
 log("outside");
 ```
 ```text output="node context.js"
+[req-1] start
+[req-2] start
+[req-1] saved
+[req-2] saved
+[-] outside
 ```
 
 Good uses: request ids, the current user for audit logs, tracing. Bad use: hiding real inputs of your business functions, which makes them hard to understand and test.

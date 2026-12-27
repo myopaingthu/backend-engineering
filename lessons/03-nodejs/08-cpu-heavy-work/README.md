@@ -45,6 +45,8 @@ console.log("on the main thread, others got a turn:", onMain > 0);
 console.log("on a worker thread, others got a turn:", onWorker > 0);
 ```
 ```text output="node worker-demo.js"
+on the main thread, others got a turn: false
+on a worker thread, others got a turn: true
 ```
 
 Each worker has its own V8, its own memory and its own event loop. Threads do not share variables. Data sent with `postMessage` is **copied**, which costs time for large objects. Two ways around it: *transfer* an `ArrayBuffer` (it moves, and the sender loses it), or share memory with `SharedArrayBuffer`.
@@ -76,6 +78,7 @@ console.log(await Promise.all([10_000, 20_000, 30_000].map((n) => pool.run(n))))
 await pool.close();
 ```
 ```text output="node pool.js"
+[ 1229, 2262, 3245 ]
 ```
 
 Before you write a worker, check whether an async version already exists. `crypto.scrypt`, `zlib.gzip` and image libraries like `sharp` already use other threads.

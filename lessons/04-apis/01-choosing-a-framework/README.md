@@ -98,29 +98,21 @@ for (const id of ["7", "8", "x"]) {
 }
 await app.close();
 ```
-```text output="tsx nest-app.ts"
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-Error: Transform failed with 2 errors:
-./nest-app.ts:16:14: ERROR: Parameter decorators only work when experimental decorators are enabled
-./nest-app.ts:19:6: ERROR: Parameter decorators only work when experimental decorators are enabled
-    at failureErrorWithLog (/home/claude/backend-engineering/node_modules/esbuild/lib/main.js:1752:15)
-    at /home/claude/backend-engineering/node_modules/esbuild/lib/main.js:1019:50
-    at responseCallbacks.<computed> (/home/claude/backend-engineering/node_modules/esbuild/lib/main.js:886:9)
-    at handleIncomingPacket (/home/claude/backend-engineering/node_modules/esbuild/lib/main.js:941:12)
-    at Socket.readFromStdout (/home/claude/backend-engineering/node_modules/esbuild/lib/main.js:864:7)
-    at Socket.emit (node:events:519:28)
-    at addChunk (node:internal/streams/readable:561:12)
-    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
-    at Readable.push (node:internal/streams/readable:392:5)
-    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23) {
-  name: 'TransformError'
+```json file=tsconfig.json
+{
+  "extends": "../../../tsconfig.json",
+  "compilerOptions": { "experimentalDecorators": true, "erasableSyntaxOnly": false },
+  "include": ["nest-app.ts"],
+  "exclude": []
 }
-
-Node.js v22.24.0
 ```
+```text output="tsx nest-app.ts"
+7 200 ok
+8 404 no such event
+x 400 Validation failed (numeric string is expected)
+```
+
+Decorators such as `@Controller` create real code, so Node's type stripping is not enough. This one example runs with `tsx`.
 
 A request in Nest passes these stations: middleware → **guard** (may you?) → **interceptor** (before) → **pipe** (validate and convert) → controller → interceptor (after). An **exception filter** catches errors. Nest runs on Express by default and can run on Fastify.
 

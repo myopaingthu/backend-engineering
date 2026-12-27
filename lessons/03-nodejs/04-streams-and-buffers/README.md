@@ -20,6 +20,10 @@ console.log(b.subarray(0, 2).toString() + b.subarray(2).toString(), "<- broken")
 console.log(Buffer.concat([b.subarray(0, 2), b.subarray(2)]).toString(), "<- join first");
 ```
 ```text output="node buffer.js"
+<Buffer 48 c3 a9> 3 bytes for 2 characters
+48c3a9 SMOp Hé
+H�� <- broken
+Hé <- join first
 ```
 
 ## The four kinds of streams
@@ -52,6 +56,7 @@ console.log("read", bytes, "bytes, wrote less than 1%:", (await stat("/tmp/big.g
 await rm("/tmp/big.txt"); await rm("/tmp/big.gz");
 ```
 ```text output="node pipeline.js"
+read 6000000 bytes, wrote less than 1%: true
 ```
 
 Always use `pipeline`, not the older `.pipe()`. If one part fails, `pipeline` closes all of them and reports the error. `.pipe()` leaves files open, which is a leak.
@@ -86,6 +91,8 @@ for (let i = 0; i < 1000; i++) {
 console.log("polite: at most", peak);
 ```
 ```text output="node backpressure.js"
+careless: waiting in memory: 100000
+polite: at most 900
 ```
 
 `pipeline` and `for await` do this for you. You only need it by hand when you call `write` in a loop.
@@ -111,6 +118,7 @@ for await (const line of createInterface({ input: csv })) { // glues broken line
 console.log(totals);
 ```
 ```text output="node csv-report.js"
+Map(2) { 'Bangkok' => 7500, 'Yangon' => 3000 }
 ```
 
 For real CSV files, with quotes and commas inside fields, use a parser such as `csv-parse`.

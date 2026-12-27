@@ -61,6 +61,9 @@ await sleep(5); // instead of a delay package
 console.log(typeof fetch, typeof styleText, typeof inspect); // instead of node-fetch and chalk
 ```
 ```text output="node built-ins.js"
+uuid: true
+{ port: '8080', verbose: true }
+function function function
 ```
 
 ## Supply chain attacks

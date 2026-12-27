@@ -13,6 +13,10 @@ console.log("memory in MB is reasonable:", process.memoryUsage().rss / 1e6 < 500
 console.log("PORT:", process.env.PORT, typeof process.env.PORT); // always text, or undefined
 ```
 ```text output="PORT=8080 node info.js hello --fast"
+arguments: [ 'hello', '--fast' ]
+have pid: true | platform known: true
+memory in MB is reasonable: true
+PORT: 8080 string
 ```
 
 ## Configuration comes from the environment
@@ -61,6 +65,9 @@ const [exitCode] = await once(child, "exit");
 console.log("exit code:", exitCode);
 ```
 ```text output="node signals.js"
+child: running
+child: got SIGTERM: finishing work, closing connections
+exit code: 0
 ```
 
 Without a handler, SIGTERM ends Node at once, in the middle of whatever it was doing. Lesson 6.7 builds a complete graceful shutdown.
@@ -87,6 +94,9 @@ const safe = await promisify(execFile)("echo", ["resizing", filename]);
 console.log(safe.stdout.trim()); // just text: no shell involved
 ```
 ```text output="node injection.js"
+resizing photo.png
+HACKED
+resizing photo.png; echo HACKED
 ```
 
 This attack is **command injection**. Pass arguments as an array, and never build a command from strings.

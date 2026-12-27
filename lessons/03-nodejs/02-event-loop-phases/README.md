@@ -28,6 +28,10 @@ readFile(import.meta.filename, () => {
 });
 ```
 ```text output="node order.js"
+1 nextTick
+2 promise
+3 immediate: check phase comes right after poll
+4 timeout: timers phase of the NEXT round
 ```
 
 ## setTimeout(0) or setImmediate: which is first?
@@ -54,6 +58,8 @@ process.nextTick(tick);
 setImmediate(() => console.log("now it did:", immediateRan));
 ```
 ```text output="node starve.js"
+after 1000 nextTicks, did setImmediate run? false
+now it did: true
 ```
 
 Endless `nextTick` calls block the server completely. Use `setImmediate` to split work.
@@ -74,6 +80,7 @@ class Connection extends EventEmitter {
 new Connection().on("ready", () => console.log("ready was received"));
 ```
 ```text output="node nexttick-use.js"
+ready was received
 ```
 
 In your own code, `queueMicrotask` does the same job and works in browsers too.
@@ -97,6 +104,7 @@ delay.disable();
 console.log("worst delay was over 150ms:", delay.max / 1e6 > 150); // values are nanoseconds
 ```
 ```text output="node measure-delay.js"
+worst delay was over 150ms: true
 ```
 
 Prometheus clients export this number by default. Alert when the 99th percentile stays above about 100 ms.

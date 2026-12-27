@@ -78,6 +78,10 @@ await call("POST", "/bookings", "{broken");
 server.close();
 ```
 ```text output="node server.js"
+POST /bookings -> 201 {"id":1,"event":"Jazz"}
+GET /bookings/1 -> 200 {"id":1,"event":"Jazz"}
+GET /bookings/99 -> 404 {"error":"not found"}
+POST /bookings -> 400 {"error":"invalid JSON"}
 ```
 
 Routing, reading the body with a limit, JSON, and one place for errors: that is what a framework gives you, tested and faster.

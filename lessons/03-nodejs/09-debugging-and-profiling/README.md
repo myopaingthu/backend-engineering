@@ -39,6 +39,7 @@ const [b, fast] = time(findDuplicatesFast);
 console.log("same answer:", a === b, a, "| more than 10x faster:", slow / fast > 10);
 ```
 ```text output="node slow.js"
+same answer: true 10 | more than 10x faster: true
 ```
 
 ```bash

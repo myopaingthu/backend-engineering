@@ -78,7 +78,9 @@ const explain = async (label: string) => {
   const { rows } = await db.query(`EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF)
     SELECT * FROM bookings WHERE user_id = 42 ORDER BY created_at DESC LIMIT 10`);
   console.log(`\n${label}`);
-  for (const r of rows.slice(0, 4)) console.log("  " + r["QUERY PLAN"].replace(/\(actual.*rows=(\S+).*\)/, "-> $1 rows"));
+  for (const line of rows.map((r) => r["QUERY PLAN"] as string)) {
+    if (/Scan|Sort {2}|Limit|Removed/.test(line)) console.log("  " + line.replace(/\(actual.*rows=(\S+).*\)/, "[$1 rows]"));
+  }
 };
 await db.query("SET max_parallel_workers_per_gather = 0");
 await explain("no index");
@@ -89,15 +91,13 @@ await db.end();
 ```text output="node indexes.ts"
 
 no index
-  Limit -> 10 rows
-    ->  Sort -> 10 rows
-          Sort Key: created_at DESC
-          Sort Method: top-N heapsort  Memory: 25kB
+  Limit [10 rows]
+          ->  Seq Scan on bookings [40 rows]
+                Rows Removed by Filter: 199960
 
 index on (user_id, created_at DESC)
-  Limit -> 10 rows
-    ->  Index Scan using bookings_user_id_created_at_idx on bookings -> 10 rows
-          Index Cond: (user_id = 42)
+  Limit [10 rows]
+    ->  Index Scan using bookings_user_id_created_at_idx on bookings [10 rows]
 ```
 
 Read plans from the inside out. `Seq Scan` on a large table with a selective filter is the sign of a missing index. With the right index, the filter *and* the sort disappear.
