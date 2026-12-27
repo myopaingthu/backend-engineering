@@ -1,6 +1,9 @@
 import { setTimeout as sleep } from "node:timers/promises";
 
-class HttpError extends Error { constructor(readonly status: number) { super(`HTTP ${status}`); } }
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number) { super(`HTTP ${status}`); this.status = status; }
+}
 const isTemporary = (e: unknown) => e instanceof HttpError ? [429, 502, 503, 504].includes(e.status) : true;
 
 async function retry<T>(fn: (signal: AbortSignal) => Promise<T>, { attempts = 3, baseMs = 20, timeoutMs = 100 } = {}): Promise<T> {

@@ -24,7 +24,10 @@ Short problems, such as a lost packet or a restarting server, disappear with a s
 ```ts file=retry.ts
 import { setTimeout as sleep } from "node:timers/promises";
 
-class HttpError extends Error { constructor(readonly status: number) { super(`HTTP ${status}`); } }
+class HttpError extends Error {
+  readonly status: number;
+  constructor(status: number) { super(`HTTP ${status}`); this.status = status; }
+}
 const isTemporary = (e: unknown) => e instanceof HttpError ? [429, 502, 503, 504].includes(e.status) : true;
 
 async function retry<T>(fn: (signal: AbortSignal) => Promise<T>, { attempts = 3, baseMs = 20, timeoutMs = 100 } = {}): Promise<T> {
@@ -47,31 +50,9 @@ calls = 0;
 await retry((signal) => { calls++; return sleep(5_000, "too late", { signal }); }).catch((e) => console.log(e.name, "after", calls, "calls"));
 ```
 ```text output="node retry.ts"
-node:internal/modules/run_main:123
-    triggerUncaughtException(
-    ^
-
-./retry.ts:3
-
-class HttpError extends Error { constructor(readonly status: number) { super(`HTTP ${status}`); } }
-                                                     ^^^^^^^^^^^^^^
-const isTemporary = (e: unknown) => e instanceof HttpError ? [429, 502, 503, 504].includes(e.status) : true;
-
-SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
-    at parseTypeScript (node:internal/modules/typescript:63:40)
-    at processTypeScriptCode (node:internal/modules/typescript:133:42)
-    at stripTypeScriptModuleTypes (node:internal/modules/typescript:163:10)
-    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:660:29)
-    at #translate (node:internal/modules/esm/loader:559:20)
-    at afterLoad (node:internal/modules/esm/loader:612:29)
-    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:617:12)
-    at #createModuleJob (node:internal/modules/esm/loader:640:36)
-    at #getJobFromResolveResult (node:internal/modules/esm/loader:353:34)
-    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:321:41) {
-  code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
-}
-
-Node.js v22.24.0
+ok after 3 calls
+HTTP 404 after 1 call
+AbortError after 3 calls
 ```
 
 ## 3. Circuit breaker: stop asking
