@@ -30,8 +30,7 @@ const env = {
 
 function run(command, cwd) {
   const result = spawnSync("sh", ["-c", `${command} 2>&1`], { cwd, env, encoding: "utf8", timeout: 60_000 });
-  if (result.error) throw result.error;
-  if (result.status !== 0) crashed.push(command);
+  if (result.error || result.status !== 0) crashed.push(command);
   return result.stdout.replaceAll(`file://${cwd}`, ".").replaceAll(cwd, ".").replace(/[ \t]+$/gm, "").trimEnd() + "\n";
 }
 
