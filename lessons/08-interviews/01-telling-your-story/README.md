@@ -5,7 +5,7 @@ minutes: 30
 asked: often
 ---
 
-# 7.1 The interview process and your story
+# 8.1 The interview process and your story
 
 Knowledge is half of an interview. The other half is showing it. This lesson is about the second half.
 
@@ -14,10 +14,10 @@ Knowledge is half of an interview. The other half is showing it. This lesson is 
 | Round | They want to know | Prepare |
 | --- | --- | --- |
 | Recruiter call | does it fit? | a 60-second introduction, questions, your expectations |
-| Technical questions | do you understand your tools? | the interview questions of Parts 1 to 6 |
-| Live coding | how do you work? | lessons 1.15 and 7.5, thinking aloud |
+| Technical questions | do you understand your tools? | the interview questions of Parts 1 to 7 |
+| Live coding | how do you work? | lessons 1.15 and 8.5, thinking aloud |
 | Take-home task | is your code maintainable? | clear README, tests, small commits |
-| System design | can you see the whole? | lessons 7.2 to 7.4 |
+| System design | can you see the whole? | lessons 8.2 to 8.4 |
 | Behavioural | how is it to work with you? | 5 prepared stories |
 
 ## Your introduction in 60 seconds
@@ -52,6 +52,8 @@ Use this order, about three minutes, and let them ask for more:
 If you use TicketRush as your example project, that could sound like this:
 
 > "It is a booking API for events. The hard part is the moment when sales open: many people want few tickets, and they click twice. I compared row locks, optimistic locking and a single atomic update, and chose the update, because the rule fits into one statement. Repeated clicks are handled by idempotency keys in the same transaction. I tested it with 2,000 simulated buyers for 100 tickets: exactly 100 were sold. For a really large sale, I would put a waiting room in front, because all bookings of one event change the same row."
+
+If the job is about microservices or Kafka, use OrderFlow instead. Lesson 7.10 prepares that story.
 
 Say honestly that it is a learning project. The reasoning is what counts. And change something in it yourself, so that it really becomes yours. Every lesson has exercises for that.
 

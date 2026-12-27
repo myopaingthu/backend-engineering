@@ -92,7 +92,7 @@ It is worth it when the rules are complicated and long-lived. For simple create-
 
 **Start with a modular monolith**: one application, clear modules, and modules use only each other's public functions, not each other's tables. If one part later needs its own release rhythm, its own scaling, or its own team, you can cut it out.
 
-Microservices solve problems of *organization* more than of technology. Splitting too early often creates a **distributed monolith**: all the disadvantages of a network, and still everything must be deployed together.
+Microservices solve problems of *organization* more than of technology. Splitting too early often creates a **distributed monolith**: all the disadvantages of a network, and still everything must be deployed together. Part 7 is about this style in detail, beginning with lesson 7.1.
 
 ## In TicketRush
 A modular monolith: `modules/auth`, `modules/events`, `modules/bookings`. The API and the worker are two processes from the same code, because they must scale differently.

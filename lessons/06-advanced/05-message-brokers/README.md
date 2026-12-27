@@ -37,7 +37,7 @@ Messages are **written down in order and stay there**, for days or forever. Each
 - **Consumer group**: readers that share the work. Each partition is read by exactly one member. So with 6 partitions, at most 6 consumers work, and a seventh is idle.
 - **Offset**: the bookmark of a group in each partition.
 
-We can see the same ideas with Redis Streams, without installing Kafka:
+We can see the same ideas with Redis Streams, without installing Kafka. Lessons 7.2 and 7.3 use a real Kafka broker, and lesson 7.8 uses RabbitMQ.
 
 ```ts file=streams.ts
 import { Redis } from "ioredis";

@@ -75,7 +75,7 @@ function home() {
     <div class="map" id="map"></div>
   </div></section>
   <section class="band"><div class="wide">
-    <h2>Seven parts, in order</h2><p>New to JavaScript? Start at the top. Preparing for an interview? Look for “often asked”, and practise with the cards.</p>
+    <h2>Eight parts, in order</h2><p>New to JavaScript? Start at the top. Preparing for an interview? Look for “often asked”, and practise with the cards.</p>
     <div class="parts">${course.parts.map((p) => `<a class="ticket part" href="#part-${p.n}" ${paper(p.n)}><b>${p.n}</b><span><strong>${esc(p.title)}</strong>${esc(p.text)}</span><small>${partCount(p)}</small></a>`).join("")}</div>
   </div></section>
   <section class="band" style="background:var(--code)"><div class="wide">
@@ -95,7 +95,7 @@ async function lessonPage(l) {
   const facts = [`${l.minutes} minutes`, l.asked === "often" ? "<b>Often asked in interviews</b>" : "", l.level === "advanced" ? "Advanced" : ""].filter(Boolean);
   page.innerHTML = `<article class="lesson"><header class="top" ${paper(l.part)}><div class="in"><p class="crumb"><a href="#part-${l.part}">${esc(course.parts[l.part - 1].title)}</a> / ${l.id}</p><h1>${esc(l.title)}</h1><p>${esc(l.summary)}</p><p class="facts">${facts.map((f) => `<span>${f}</span>`).join("")}</p></div></header>
   <div class="body"><nav class="toc" aria-label="In this lesson">${l.toc.map(([id, t]) => `<button type="button" data-to="${esc(id)}">${esc(t)}</button>`).join("")}</nav>
-  <p class="runit"><span>Files: <code>npm run lesson ${l.id}</code></span><a href="${course.repo}/tree/main/lessons/${esc(l.dir)}" target="_blank" rel="noopener">See it on GitHub</a>${l.needs ? `<span>Needs <code>docker compose up -d</code></span>` : ""}</p>
+  <p class="runit"><span>Files: <code>npm run lesson ${l.id}</code></span><a href="${course.repo}/tree/main/lessons/${esc(l.dir)}" target="_blank" rel="noopener">See it on GitHub</a>${l.needs ? `<span>Needs <code>docker compose ${/kafka|rabbit/.test(l.needs) ? "--profile brokers " : ""}up -d</code></span>` : ""}</p>
   ${html}
   <div class="end"><button type="button" class="btn done" id="done"></button>${prev ? `<a class="btn" href="${href(prev)}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a class="btn" href="${href(next)}">${esc(next.title)} →</a>` : ""}</div></div></article>`;
   for (const w of page.querySelectorAll("[data-widget]")) { w.className = "wid"; WIDGETS[w.dataset.widget]?.(w); }
@@ -148,7 +148,7 @@ async function liners() {
 function project() {
   const link = (path, text) => `<a href="${course.repo}/blob/main/${path}" target="_blank" rel="noopener"><code>${text}</code></a>`;
   const l = (id) => `<a href="${lessonLink(id)}">${id}</a>`;
-  page.innerHTML = `<header class="top" ${paper(7)}><div class="in"><h1>TicketRush, the project</h1><p>A booking backend that sells limited tickets to a crowd. Small enough to read in an evening, with the problems of a large system.</p></div></header><div class="body">
+  page.innerHTML = `<header class="top" ${paper(8)}><div class="in"><h1>TicketRush, the project</h1><p>A booking backend that sells limited tickets to a crowd. Small enough to read in an evening, with the problems of a large system.</p></div></header><div class="body">
   <h2>Run it</h2><p>You need Node 22.18 or newer, Docker and Git.</p>
   <figure class="code"><figcaption><span>terminal</span><span class="tools"><button type="button" data-copy>Copy</button></span></figcaption><pre><code>git clone ${course.repo}.git
 cd backend-engineering
@@ -176,7 +176,10 @@ database available=0 booked=100  NOT OVERSOLD</code></pre></figure>
   <li>${link("app/src/lib/outbox.ts", "outbox.ts")} and ${link("app/src/worker.ts", "worker.ts")} do what happens after the answer (${l("6.4")}, ${l("5.5")}).</li>
   <li>${link("app/src/lib/cache.ts", "cache.ts")} and ${link("app/src/middleware/rateLimit.ts", "rateLimit.ts")} survive a Redis failure (${l("5.3")}, ${l("5.4")}).</li>
   <li>${link("app/test/bookings.test.ts", "bookings.test.ts")} proves the promises, with 60 buyers racing for 10 tickets (${l("4.10")}).</li></ol>
-  <h2>Make it yours</h2><p>In an interview, the best project is one that you changed. Good first additions:</p><ol><li>Cancel a hold: <code>DELETE /v1/bookings/:id</code> (${l("7.3")}).</li><li>A waiting list that gets expired tickets (${l("7.3")}).</li><li>A “sold out” flag in Redis that answers late buyers without the database (${l("5.3")}).</li><li>A payment webhook with a signature check (${l("6.11")}).</li><li>Traces with OpenTelemetry (${l("6.6")}).</li></ol></div>`;
+  <h2>Make it yours</h2><p>In an interview, the best project is one that you changed. Good first additions:</p><ol><li>Cancel a hold: <code>DELETE /v1/bookings/:id</code> (${l("8.3")}).</li><li>A waiting list that gets expired tickets (${l("8.3")}).</li><li>A “sold out” flag in Redis that answers late buyers without the database (${l("5.3")}).</li><li>A payment webhook with a signature check (${l("6.11")}).</li><li>Traces with OpenTelemetry (${l("6.6")}).</li></ol>
+  <h2>The second project: OrderFlow</h2><p>TicketRush is a modular monolith. For microservices, the course uses <a href="https://github.com/myopaingthu/OrderFlow-Integration-Hub" target="_blank" rel="noopener">OrderFlow Integration Hub</a>: six NestJS services that move an order through stock, picking and delivery with Kafka.</p>
+  <div class="scroll"><table><thead><tr><th>In OrderFlow</th><th>What to look at</th><th>Lesson</th></tr></thead><tbody>${[["api-service", "order and event saved in one transaction", "7.5"], ["outbox-publisher", "from the database to Kafka", "7.5"], ["stock-worker", "consumer group, inbox, next event", "7.2"], ["libs/kafka", "retries with heartbeats, dead letters, crash recovery", "7.6"], ["dlq-worker", "stores failed messages for replay", "7.6"], ["all together", "a saga as choreography", "7.7"]].map(([a, b, c]) => `<tr><td><code>${a}</code></td><td>${b}</td><td>${l(c)}</td></tr>`).join("")}</tbody></table></div>
+  <p>Lesson ${l("7.10")} prepares you to present it, with likely questions and five upgrades that make it stronger.</p></div>`;
 }
 
 let lastQuery = "";

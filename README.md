@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/myopaingthu/backend-engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/myopaingthu/backend-engineering/actions/workflows/ci.yml)
 
-From JavaScript basics to a production Node.js backend, in 68 lessons with runnable code. Everything leads to one project: **TicketRush**, a booking system that sells limited tickets to a crowd without ever selling one twice.
+From JavaScript basics to a production Node.js backend, in 78 lessons with runnable code. Everything leads to one project: **TicketRush**, a booking system that sells limited tickets to a crowd without ever selling one twice. Part 7 covers microservices with Kafka and RabbitMQ, using a second project, [OrderFlow](https://github.com/myopaingthu/OrderFlow-Integration-Hub).
 
 - **Lessons** in simple English. Each has examples, common mistakes, interview questions with answers, exercises and one-liners.
 - **Every printed output is real.** The outputs in the lessons are captured from the code, and CI runs all of it again on each push.
@@ -31,6 +31,8 @@ docker compose up -d
 export DATABASE_URL=postgres://app:app@localhost:5432/lessons REDIS_URL=redis://localhost:6379/2
 node lessons/04-apis/05-transactions-and-locking/oversell.ts
 ```
+
+Part 7 also needs Kafka and RabbitMQ: `docker compose --profile brokers up -d`.
 
 Node runs the `.ts` files directly. There is no build step.
 
@@ -83,7 +85,7 @@ PostgreSQL outbox -> queue (BullMQ) -> worker -> emails, expiring holds, live co
 | Where | What | Lesson |
 | --- | --- | --- |
 | [`app/src/app.ts`](app/src/app.ts) | the middleware chain on one screen | 4.2 |
-| [`bookings/service.ts`](app/src/modules/bookings/service.ts) | stock, holds, idempotency, payment | 4.5, 6.1, 7.3 |
+| [`bookings/service.ts`](app/src/modules/bookings/service.ts) | stock, holds, idempotency, payment | 4.5, 6.1, 8.3 |
 | [`auth/service.ts`](app/src/modules/auth/service.ts) | Argon2, refresh token rotation, reuse detection | 4.7 |
 | [`lib/cache.ts`](app/src/lib/cache.ts) | cache-aside, single flight, jitter | 5.3 |
 | [`middleware/rateLimit.ts`](app/src/middleware/rateLimit.ts) | limits in Redis with a fallback | 5.4 |
@@ -204,14 +206,29 @@ To change an example, edit the code **in the lesson's README** and run `npm run 
 | 6.10 | [Architecture: SOLID, layers and microservices](lessons/06-advanced/10-architecture/README.md) | Principles that keep code changeable, explained with Node examples, and when to split a system. |
 | 6.11 | [GraphQL, gRPC and webhooks](lessons/06-advanced/11-api-styles/README.md) | When REST is not the best fit, and how to receive webhooks that you can trust. |
 
-### 7. Interview room
+### 7. Microservices and events
 
 | | Lesson | What you learn |
 | --- | --- | --- |
-| 7.1 | [The interview process and your story](lessons/07-interviews/01-telling-your-story/README.md) | What each round tests, how to talk about your projects, and what to say when you do not know. |
-| 7.2 | [System design: the method, with a URL shortener](lessons/07-interviews/02-system-design-method/README.md) | A repeatable plan for 45 minutes, used on the most common question of all. |
-| 7.3 | [System design: ticket booking](lessons/07-interviews/03-design-ticket-booking/README.md) | The design behind TicketRush, told the way you would tell it in an interview. |
-| 7.4 | [System design: notifications and a rate limiter](lessons/07-interviews/04-design-notifications/README.md) | Two short designs that come up again and again, in the form of compact answers. |
-| 7.5 | [Drills: what does it print, what is wrong?](lessons/07-interviews/05-drills/README.md) | Twenty-four quick tasks in the style of real interviews. Answer aloud before you look. |
+| 7.1 | [Microservices: what they are and when to split](lessons/07-microservices/01-when-to-split/README.md) | The real reasons to split a system, the price you pay, and how to find good boundaries. |
+| 7.2 | [Apache Kafka, hands-on](lessons/07-microservices/02-kafka-hands-on/README.md) | Topics, partitions, keys, consumer groups and offsets, shown with a running broker. |
+| 7.3 | [Kafka in production: offsets, acks and lag](lessons/07-microservices/03-kafka-in-production/README.md) | When messages get lost or arrive twice, and the settings that decide it. |
+| 7.4 | [Designing events and contracts](lessons/07-microservices/04-event-contracts/README.md) | What belongs in an event, how to change it without breaking others, and ids that tell the story. |
+| 7.5 | [Outbox and inbox: a reliable pipeline](lessons/07-microservices/05-outbox-and-inbox/README.md) | Database, Kafka and a second service, with a crash in the worst place and still a correct result. |
+| 7.6 | [Retries, dead letters and replay](lessons/07-microservices/06-retries-and-dead-letters/README.md) | What to do with a message that fails, without stopping everyone behind it. |
+| 7.7 | [Sagas in practice: the life of an order](lessons/07-microservices/07-sagas-in-practice/README.md) | A process across services without a common transaction, and the two races that hide inside it. |
+| 7.8 | [RabbitMQ, hands-on](lessons/07-microservices/08-rabbitmq/README.md) | Exchanges, bindings, acknowledgements and dead letters, and when it beats Kafka. |
+| 7.9 | [Gateway, discovery and calls between services](lessons/07-microservices/09-service-communication/README.md) | How services find and call each other, what a gateway does, and how to test and trace it all. |
+| 7.10 | [Present OrderFlow in an interview](lessons/07-microservices/10-present-orderflow/README.md) | The story, the decisions, the questions that will follow, and the upgrades that make it stronger. |
+
+### 8. Interview room
+
+| | Lesson | What you learn |
+| --- | --- | --- |
+| 8.1 | [The interview process and your story](lessons/08-interviews/01-telling-your-story/README.md) | What each round tests, how to talk about your projects, and what to say when you do not know. |
+| 8.2 | [System design: the method, with a URL shortener](lessons/08-interviews/02-system-design-method/README.md) | A repeatable plan for 45 minutes, used on the most common question of all. |
+| 8.3 | [System design: ticket booking](lessons/08-interviews/03-design-ticket-booking/README.md) | The design behind TicketRush, told the way you would tell it in an interview. |
+| 8.4 | [System design: notifications and a rate limiter](lessons/08-interviews/04-design-notifications/README.md) | Two short designs that come up again and again, in the form of compact answers. |
+| 8.5 | [Drills: what does it print, what is wrong?](lessons/08-interviews/05-drills/README.md) | Twenty-four quick tasks in the style of real interviews. Answer aloud before you look. |
 
 <!-- /lessons -->

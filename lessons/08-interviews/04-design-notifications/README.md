@@ -5,7 +5,7 @@ minutes: 30
 asked: often
 ---
 
-# 7.4 System design: notifications and a rate limiter
+# 8.4 System design: notifications and a rate limiter
 
 ## Design 1: a notification service
 

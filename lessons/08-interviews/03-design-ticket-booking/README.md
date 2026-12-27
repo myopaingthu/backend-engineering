@@ -5,7 +5,7 @@ minutes: 40
 asked: often
 ---
 
-# 7.3 System design: ticket booking
+# 8.3 System design: ticket booking
 
 "Design Ticketmaster" is popular because one system contains it all: extreme peaks, strict correctness, payments and real time. You have a running version of it in this repository.
 

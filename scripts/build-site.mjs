@@ -18,7 +18,8 @@ const PARTS = {
   "04-apis": ["Building APIs", "Frameworks, REST, PostgreSQL, transactions, login, permissions, security, tests."],
   "05-libraries": ["Essential backend libraries", "Redis, caching, rate limiting, queues, scheduling, real time, logging: what to choose and why."],
   "06-advanced": ["Advanced backend engineering", "Idempotency, resilience, outbox, brokers, observability, deployment, scaling, architecture."],
-  "07-interviews": ["Interview room", "Your story, system design from start to finish, and drills."],
+  "07-microservices": ["Microservices and events", "Kafka, RabbitMQ, outbox and inbox, sagas, dead letters, gateways. Explained with a second project, OrderFlow."],
+  "08-interviews": ["Interview room", "Your story, system design from start to finish, and drills."],
 };
 
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

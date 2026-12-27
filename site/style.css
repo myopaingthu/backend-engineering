@@ -4,7 +4,7 @@
   --line:light-dark(#e6d6dc,#46323b);--pen:light-dark(#1d3fc4,#a9bcff);--stamp:light-dark(#c2183c,#ff8fa3);--hero:light-dark(#ffb8c6,#5c2236);
   --code:light-dark(#faf5f7,#140c10);--tint:light-dark(#eef1ff,#262a47);
   --p1:light-dark(#ffe28f,#4d401c);--p2:light-dark(#b9d6ff,#1f3d66);--p3:light-dark(#c3e8c2,#22492a);--p4:light-dark(#ffc7ae,#6a3420);
-  --p5:light-dark(#dccdff,#42306e);--p6:light-dark(#dcd6ca,#47413a);--p7:light-dark(#ffb8c6,#5c2236);
+  --p5:light-dark(#dccdff,#42306e);--p6:light-dark(#dcd6ca,#47413a);--p7:light-dark(#a8e2dd,#17494a);--p8:light-dark(#ffb8c6,#5c2236);
   --head:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Atkinson Hyperlegible",Verdana,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
